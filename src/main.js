@@ -8,6 +8,7 @@ import { gossipsub } from '@chainsafe/libp2p-gossipsub'
 import { createOperation, mergeLedgers } from './ledger'
 
 const TOPIC = 'p2p-sync-ledger-v1'
+const MAX_LOG_LENGTH = 10000
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
@@ -59,7 +60,7 @@ const jsonStateEl = document.querySelector('#json-state')
 const logEl = document.querySelector('#log')
 
 function log(message) {
-  logEl.textContent = `${new Date().toISOString()} ${message}\n${logEl.textContent}`.slice(0, 10000)
+  logEl.textContent = `${new Date().toISOString()} ${message}\n${logEl.textContent}`.slice(0, MAX_LOG_LENGTH)
 }
 
 function parseAllowedParticipants() {

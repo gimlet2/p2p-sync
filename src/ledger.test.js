@@ -13,6 +13,16 @@ describe('compareOperations', () => {
     const sortedIds = operations.sort(compareOperations).map((operation) => operation.opId)
     expect(sortedIds).toEqual(['a', 'd', 'b', 'c'])
   })
+
+  it('uses opId as final tie-breaker', () => {
+    const operations = [
+      { opId: 'z', key: 'k', value: 2, author: 'peer-a', lamport: 2, timestamp: 100 },
+      { opId: 'a', key: 'k', value: 1, author: 'peer-a', lamport: 2, timestamp: 100 }
+    ]
+
+    const sortedIds = operations.sort(compareOperations).map((operation) => operation.opId)
+    expect(sortedIds).toEqual(['a', 'z'])
+  })
 })
 
 describe('mergeLedgers', () => {
